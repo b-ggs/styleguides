@@ -1,12 +1,12 @@
 /*
  * Design tokens.
  *
- * Three layers: the palette (Catppuccin Pinkdrink, never edited here), the
+ * Three layers: the palette (Catppuccin, MIT, never edited here), the
  * roles (what a color is for) and the shape, type and motion values.
  * Components use roles. Reach for the palette only in illustrations.
  *
- * Dark is the Pinkdrink palette. Light ("Milk") is derived from it and is not
- * a Catppuccin flavor. The theme follows the system unless <html> has
+ * Dark is the palette as it is. Light is derived from it and is not a
+ * Catppuccin flavor. The theme follows the system unless <html> has
  * data-theme="dark" or data-theme="light".
  */
 :root {
@@ -49,6 +49,8 @@
   --fill-caution: var(--peach);
   --fill-danger: var(--red);
   --fill-info: var(--sky);
+  --border-control: var(--overlay1); /* 3:1 or better on page and card, in both themes */
+  --pearl-ink: rgb(26 16 22 / 13%); /* pearls on a pastel */
 
   /* Roles: dark */
   --background: var(--mantle);
@@ -97,7 +99,7 @@
   color-scheme: dark;
 }
 
-/* Milk. Both blocks hold the same values: keep them in step. */
+/* Light. Both blocks hold the same values: keep them in step. */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme='dark']) {
     --background: #fbf2f1;

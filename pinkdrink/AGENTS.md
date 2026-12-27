@@ -26,7 +26,7 @@ If you only have the web, the same files are at `https://b-ggs.github.io/stylegu
 Do nothing here if the project already has these tokens.
 
 1. **Copy the files you need** into the project's styles folder. Don't link to this folder. If you use `.sediment`, copy `art/pearls.svg` too and keep it at `art/pearls.svg` beside the CSS.
-2. **Load the fonts,** Bricolage Grotesque and DM Sans. With a bundler, install `@fontsource-variable/bricolage-grotesque` and `@fontsource-variable/dm-sans` and import both. Without one, use the Google Fonts link in the `<head>` of `index.html`.
+2. **Load the fonts,** Bricolage Grotesque and DM Sans. With a bundler, install `@fontsource-variable/bricolage-grotesque` and `@fontsource-variable/dm-sans`, then import `opsz.css` from each. The default import drops the optical sizes. Without one, use the Google Fonts link in the `<head>` of `index.html`.
 3. **Connect the styles:**
 
 | Project | Do this |
@@ -46,13 +46,13 @@ Every screen is calm or loud. Decide before you lay it out. **If you aren't sure
 | --- | --- | --- |
 | For | Working screens: lists, forms, settings, dashboards, docs | Landing pages, games, share images, the moment something is finished |
 | Background | `--background`, optionally with `.pearls` | One pastel, edge to edge: `.loud` with `--fill` |
-| Edges | `--border` hairline on inputs and secondary buttons, none on cards | 3 px ink outline |
+| Edges | `--border-control` hairline on inputs and secondary buttons, none on cards | 3 px ink outline |
 | Depth | Soft shadow, `--shadow-md` on cards | Hard 4 px ink shadow, no blur |
 | Theme | Follows light and dark | The same in both |
 
 A page can stack bands of different volumes, such as a loud header above calm content. Don't mix them inside one band.
 
-**Stickers on calm screens:** one at most, as `.btn-sticker`, on the action the screen exists for. If no action stands out, use none. It must sit on a card or a pastel, because its shadow can't be seen on the dark page background. A range slider's thumb doesn't count.
+**Stickers on calm screens:** one at most, as `.btn-sticker`, on the action the screen exists for. If no action stands out, as on a page that saves by itself, use none. It must sit on a card or a pastel, because its shadow can't be seen on the dark page background. A range slider's thumb doesn't count. A loud band can have several, but only one is a button.
 
 ## Color
 
@@ -72,6 +72,18 @@ A page can stack bands of different volumes, such as a loud header above calm co
 | `danger` | red | Errors and deleting |
 | `info` | sky | Neutral news |
 
+Close calls:
+
+| State | Role | Why |
+| --- | --- | --- |
+| Sent, waiting on someone | `pending` | Nothing's wrong yet |
+| Overdue, late, running low | `caution` | Red is for things that broke |
+| Paid, delivered | `positive` | It ended in your favor |
+| Checked off, archived | `selected` | It's only finished |
+| Never connected | None, plain `.status` | Nothing is being waited for |
+| Lost connection, retrying | `pending` | It should come back |
+| Couldn't connect | `danger` | It broke |
+
 If a color would mean nothing, leave it out. For avatars and categories, use pink, mauve, green, yellow, peach and sky.
 
 ## Type
@@ -80,19 +92,20 @@ Bricolage Grotesque (`--font-display`) is for headings, buttons, badges and numb
 
 | Style | Font | Weight | Size | Tracking |
 | --- | --- | --- | --- | --- |
-| Loud title | Display | 800 | 52 to 112 px | −0.05em |
-| Page title | Display | 800 | 32 to 48 px | −0.045em |
-| Card title | Display | 700 | 20 px | −0.025em |
-| Number | Display | 700, tabular | Any | −0.02em |
+| Loud title, `.title-loud` | Display | 800 | 52 to 112 px | −0.05em |
+| Page title, `.title-page` | Display | 800 | 32 to 48 px | −0.045em |
+| Card title, `.title-card` | Display | 700 | 20 px | −0.025em |
+| Number, `.num` | Display | 700, tabular | 16 px in a row, 40 px as the headline | −0.02em |
+| Intro under a loud title | Sans | 400 | 18 to 20 px | 0 |
 | Button | Display | 600, or 800 on a sticker | 14 to 18 px | −0.01em |
 | Body | Sans | 400 | 16 px, line height 1.5 | 0 |
 | Small | Sans | 400 | 14 px | 0 |
 
-Use sentence case everywhere. No all-caps labels, and no small label above a heading.
+Use sentence case everywhere. No all-caps labels, and no small label above a heading. A headline number's label goes under it.
 
 ## Layout
 
-- **Space:** 4, 8, 12, 16, 20, 24 or 32 px. Use 8 inside a control, 12 between items in a row, 20 for card padding and between cards. Loud sections get 56 to 72 px above them.
+- **Space:** 4, 8, 12, 16, 20, 24 or 32 px. Use 8 inside a control, 12 between items in a row, 20 for card padding and between cards. On landing pages, leave 56 to 72 px between sections.
 - **Width:** about 42rem for a working screen, 66rem for a wide page or landing page. Text stops at about 60 characters. Keep at least 16 px at the screen edge.
 - **Phones first.** One column at 375 px, with no sideways scrolling.
 - **Cards group things that belong together.** Don't put a card inside a card or a card around every item. Lists are `.rows` in one card.
@@ -106,12 +119,16 @@ Classes are in `components.css`. In a component library, copy the look.
 | Need | Use |
 | --- | --- |
 | Main, other, minor action | `.btn`, `.btn-secondary`, `.btn-quiet`; add `.btn-sm` for small |
-| Delete | `.btn-danger` |
+| Delete | `.btn-danger` where it's confirmed. In a list, a quiet `.btn-icon` in each row that opens the confirmation |
+| Icon-only button | `.btn .btn-quiet .btn-icon` with an `aria-label` |
 | The one big action | `.btn-sticker` |
-| Group, list | `.card`, `.rows` |
+| Group, list | `.card`, `.rows`. Use a table only when people compare columns |
+| Moving between pages | `.nav` with `aria-current="page"`. It can sit in a loud band |
+| Asking first, short tasks | `.dialog` on a `<dialog>`, with `.actions`. Cancel comes first and gets the focus |
 | State of a thing | `.badge` with `--fill` |
 | Live state, like a connection | `.status` with `--tone`; add `data-busy` while it's changing |
-| Form | `.field`, `.input`, `.hint`, `.error`, `.range` |
+| Form | `.field`, `.input`, `.hint`, `.error`, `.range`; a `<select class="input">` goes inside `.select` |
+| On or off, pick some, pick one | `.switch`, `.check`, inside a `<label class="option">` |
 | Two to five choices or views | `.segments` with `aria-pressed` |
 | Message in the page, message that passes | `.callout`, `.toast` |
 | Nothing here yet | `.empty` |
@@ -125,10 +142,9 @@ Build it from roles, in this order: find the nearest part above, reuse its corne
 
 | Part | Build it like this |
 | --- | --- |
-| Dialog, sheet, menu | `--card`, `--radius-lg` (`--radius-md` for a menu), `--shadow-lg`. `--overlay` behind dialogs and sheets. On phones, a dialog is a bottom sheet |
-| Navigation | Plain text on `--background`. The current item gets `--fill-selected` with ink |
+| Menu | `--card`, `--radius-md`, `--shadow-lg`. The item under the pointer gets `--muted` |
 | Table | In a card, hairline between rows, no vertical lines or stripes. Headers in small `--muted-foreground`. Numbers right-aligned in `.num` |
-| Checkbox, radio, switch | On is `--fill-selected` with an ink mark. Off is `--card` with a `--muted-foreground` border |
+| Any other control | `--card` with a `--border-control` edge, so it has enough contrast. 50% opacity when disabled |
 | Tooltip | `--foreground` background, `--background` text, `--radius-sm` |
 | Loading | `--muted` blocks shaped like the content, pulsing. Use `.status` if it has a name |
 | Chart | Palette fills with labels beside them, `--border` gridlines. Use state colors only for states |
@@ -139,7 +155,7 @@ Build it from roles, in this order: find the nearest part above, reuse its corne
 They're seasoning. A calm screen can have none.
 
 - `.pearls`: dots behind pages, empty stages and drop areas. Not inside cards.
-- `.sediment`: big pearls along the bottom of a loud band. Once per page.
+- `.sediment`: big pearls along the bottom of a loud band. Once per page. It reads as pebbles or balls elsewhere, so use it only if that suits the product.
 - `.sticker`: ink outline and hard shadow. It can tilt up to 4° if it isn't a control.
 - `.swoosh`: one stroke under one word of a title. Once per page.
 - `.squiggle`: divides unlike things. Rows in a list get a hairline.
@@ -176,7 +192,7 @@ Buttons are verbs that say what happens. Errors say what happened and what to do
 
 Look at the result if you can run it. If you can't, say so.
 
-1. Search what you wrote for raw colors. Outside the token file there should be none, apart from drawings:
+1. Search what you wrote for raw colors. There should be none, apart from drawings. Leave out the CSS files you copied:
    `grep -rnE '#[0-9a-fA-F]{3,8}\b|rgba?\(|(bg|text|border)-(gray|slate|zinc|neutral|white|black)' <files>`
 2. Open it in dark and in light, at 375 px and at desktop width. Nothing scrolls sideways.
 3. Count the stickers on each calm screen: one or none, on a card or a pastel.

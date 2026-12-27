@@ -17,11 +17,12 @@ A styleguide for small web apps: a calm, plum-dark interface with a few loud sti
 
 Dark is the Pinkdrink palette, with mantle for the page and base for cards. One role departs from it: `--muted` is `#453748`, because surface0 looks brown next to base.
 
-Light is called Milk. Pinkdrink has no light version, so Milk was made for this guide and isn't a Catppuccin flavor. The pastels stay the same, the surfaces turn milky, and the main button turns berry.
+Pinkdrink has no light version, so the light theme was made for this guide and isn't a Catppuccin flavor. The pastels stay the same, the surfaces turn milky, and the main button turns berry.
 
 | Pair | Lowest contrast |
 | --- | --- |
 | Ink on any accent used as a fill | 8.0:1 |
+| Control borders on page or card, both themes | 3.2:1 |
 | Dark: `--foreground` on page or card | 9.7:1 |
 | Dark: `--muted-foreground` on page or card | 6.3:1 |
 | Dark: text tones on page or card | 5.9:1 |

@@ -24,7 +24,6 @@
   .bar .segments button { color: var(--ink); }
   .bar .segments button[aria-pressed='true'] { background: var(--ink); color: var(--pink); }
   .hero { display: grid; grid-template-columns: 1.35fr 1fr; align-items: end; gap: 2rem; padding-top: 2rem; }
-  .hero h1 { font-size: clamp(3.25rem, 9.5vw, 7rem); font-weight: 800; line-height: 0.96; letter-spacing: -0.05em; }
   .hero p { max-width: 34ch; margin-top: 2rem; font-size: clamp(1.1rem, 1.7vw, 1.3rem); }
   .hero .btn { margin-block: 1.75rem 3rem; }
   .hero > img { width: min(100%, 20rem); justify-self: center; margin-bottom: -30px; }
@@ -97,7 +96,7 @@
   </div>
   <div class="wrap hero">
     <div>
-      <h1>Pink drink,<br>chewy <span class="swoosh">bits</span></h1>
+      <h1 class="title-loud">Pink drink,<br>chewy <span class="swoosh">bits</span></h1>
       <p>A calm, plum-dark interface with a few loud stickers in it. Colors are the Catppuccin flavor of the same name.</p>
       <a class="btn btn-sticker" style="--fill: var(--yellow)" href="#parts">See the parts</a>
     </div>
@@ -198,7 +197,7 @@
         <div class="card stack">
           <h3>Buttons</h3>
           <div class="line"><button class="btn">Save order</button><button class="btn btn-secondary">Cancel</button><button class="btn btn-quiet">Skip</button></div>
-          <div class="line"><button class="btn btn-danger">Delete order</button><button class="btn" disabled>Save order</button><button class="btn btn-secondary btn-sm">Edit</button></div>
+          <div class="line"><button class="btn btn-danger">Delete order</button><button class="btn" disabled>Save order</button><button class="btn btn-secondary btn-sm">Edit</button><button class="btn btn-quiet btn-icon" aria-label="Delete order" id="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>
           <div class="line"><button class="btn btn-sticker" id="send">Send to kitchen</button><div id="toast" role="status"></div></div>
         </div>
         <div class="card stack">
@@ -208,6 +207,7 @@
           <div class="callout">You're offline. Orders send when you reconnect.</div>
         </div>
         <div class="card empty"><img src="art/jelly.svg" alt=""><h3>No orders yet</h3><p>New ones show up here as they come in.</p><button class="btn btn-secondary">Take an order</button></div>
+        <div class="stack"><h3>Navigation</h3><nav class="nav" aria-label="Example"><a href="#parts" aria-current="page">Orders</a><a href="#parts">Menu</a><a href="#parts">Settings</a></nav></div>
       </div>
       <div class="stack">
         <div class="card stack">
@@ -216,6 +216,18 @@
           <div class="field"><label for="f2">Table</label><input class="input" id="f2" value="41" aria-invalid="true" aria-describedby="f2e"><span class="error" id="f2e">There are 12 tables. Enter 1 to 12.</span></div>
           <div class="field"><label for="f3">Sweetness</label><input class="range" type="range" id="f3" value="60" aria-describedby="f3h"><span class="hint" id="f3h">Drag, or use <kbd>←</kbd> <kbd>→</kbd></span></div>
           <div class="field"><span id="size" style="font-weight: 600; font-size: 0.9375rem">Size</span><div class="segments" role="group" aria-labelledby="size" id="sizes" style="width: fit-content"><button aria-pressed="false">Small</button><button aria-pressed="true">Medium</button><button aria-pressed="false">Large</button></div></div>
+        </div>
+        <div class="card stack">
+          <h3>Choices</h3>
+          <div class="field"><label for="f4">Milk</label><div class="select"><select class="input" id="f4"><option>Oat</option><option>Whole</option><option>None</option></select></div></div>
+          <div class="field"><label for="f5">Pickup time</label><input class="input" type="time" id="f5" value="15:30"></div>
+          <div>
+            <label class="option"><input class="switch" type="checkbox" role="switch" checked>Text me when it's ready</label>
+            <label class="option"><input class="switch" type="checkbox" role="switch">Repeat every week</label>
+            <label class="option"><input class="check" type="checkbox" checked>Extra pearls</label>
+            <label class="option"><input class="check" type="radio" name="cup" checked>Paper cup</label>
+            <label class="option"><input class="check" type="radio" name="cup">My own cup</label>
+          </div>
         </div>
         <div class="card">
           <h3>Rows</h3>
@@ -237,6 +249,11 @@
       </ul>
     </div>
   </section>
+  <dialog class="dialog" id="confirm" aria-labelledby="confirm-title">
+    <h3 id="confirm-title">Delete this order?</h3>
+    <p>The kitchen stops making it. You can't undo this.</p>
+    <form method="dialog" class="actions"><button class="btn btn-secondary">Cancel</button><button class="btn btn-danger">Delete order</button></form>
+  </dialog>
 </main>
 
 <footer class="loud" style="--fill: var(--mauve)">
@@ -267,6 +284,7 @@
     const b = e.target.closest('button')
     if (b) for (const x of $('#sizes').children) x.setAttribute('aria-pressed', x === b)
   }
+  $('#ask').onclick = () => $('#confirm').showModal()
   $('#send').onclick = () => { $('#toast').innerHTML = '<div class="toast"><b>Sent to kitchen</b></div>' }
 </script>
 </body>

@@ -39,6 +39,7 @@
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
+  --color-border-control: var(--border-control);
   --color-primary: var(--primary);
   --color-on-primary: var(--on-primary);
   --color-ring: var(--ring);
