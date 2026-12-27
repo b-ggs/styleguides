@@ -19,3 +19,7 @@ Each style is a folder. Its `AGENTS.md` has the rules, its CSS files have the va
 ## Adding one
 
 Make a folder with an `AGENTS.md`, an `index.html` and whatever CSS it needs. Then add it to the table above and to the list in `index.html`.
+
+## License
+
+[MIT](LICENSE)
