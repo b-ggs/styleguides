@@ -1,0 +1,154 @@
+/*
+ * Design tokens.
+ *
+ * Three layers: the palette (Catppuccin Pinkdrink, never edited here), the
+ * roles (what a color is for) and the shape, type and motion values.
+ * Components use roles. Reach for the palette only in illustrations.
+ *
+ * Dark is the Pinkdrink palette. Light ("Milk") is derived from it and is not
+ * a Catppuccin flavor. The theme follows the system unless <html> has
+ * data-theme="dark" or data-theme="light".
+ */
+:root {
+  /* Palette: accents */
+  --rosewater: #f5e0dc;
+  --flamingo: #f2cdcd;
+  --pink: #f5c2e7;
+  --mauve: #cba6f7;
+  --red: #f38ba8;
+  --maroon: #eba0ac;
+  --peach: #fab387;
+  --yellow: #f9e2af;
+  --green: #a6e3a1;
+  --teal: #94e2d5;
+  --sky: #89dceb;
+  --sapphire: #74c7ec;
+  --blue: #89b4fa;
+  --lavender: #b4befe;
+
+  /* Palette: neutrals */
+  --text: #f4cde9;
+  --subtext1: #debad4;
+  --subtext0: #c8a6be;
+  --overlay2: #b293a8;
+  --overlay1: #9c7f92;
+  --overlay0: #866c7d;
+  --surface2: #705867;
+  --surface1: #5a4551;
+  --surface0: #44313b;
+  --base: #352939;
+  --mantle: #211924;
+  --crust: #1a1016;
+
+  /* Roles that are the same in both themes. Text on any fill is ink. */
+  --ink: var(--crust);
+  --fill-brand: var(--pink);
+  --fill-selected: var(--mauve);
+  --fill-positive: var(--green);
+  --fill-pending: var(--yellow);
+  --fill-caution: var(--peach);
+  --fill-danger: var(--red);
+  --fill-info: var(--sky);
+
+  /* Roles: dark */
+  --background: var(--mantle);
+  --foreground: var(--text);
+  --muted-foreground: var(--subtext0);
+  --card: var(--base);
+  --muted: #453748; /* surface0 looks brown on base, so this is a purpler one */
+  --border: var(--surface1);
+  --border-strong: var(--surface2);
+  --primary: var(--pink);
+  --on-primary: var(--crust);
+  --ring: var(--mauve);
+  --text-brand: var(--pink);
+  --text-positive: var(--green);
+  --text-pending: var(--yellow);
+  --text-caution: var(--peach);
+  --text-danger: var(--red);
+  --text-info: var(--sky);
+  --tint-base: var(--crust); /* mixing into base turns every tint gray */
+  --tint: 26%;
+  --pearl: rgb(244 205 233 / 9%);
+  --overlay: rgb(10 5 8 / 65%);
+  --shadow-sm: 0 1px 2px rgb(10 5 8 / 30%), 0 1px 3px rgb(10 5 8 / 20%);
+  --shadow-md: 0 1px 2px rgb(10 5 8 / 30%), 0 10px 28px -8px rgb(10 5 8 / 55%);
+  --shadow-lg: 0 2px 6px rgb(10 5 8 / 35%), 0 20px 44px -12px rgb(10 5 8 / 75%);
+
+  /* Type */
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Shape */
+  --radius-sm: 0.75rem; /* small buttons, tabs, keys */
+  --radius-md: 1rem; /* buttons, inputs, toasts */
+  --radius-lg: 1.5rem; /* cards, sheets */
+  --radius-full: 999px; /* badges, avatars, range tracks */
+  --stroke: 3px; /* the sticker outline */
+  --drop: 4px; /* the sticker shadow, and how far a press travels */
+
+  /* Motion */
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --press: 80ms;
+  --quick: 150ms;
+  --enter: 350ms;
+
+  color-scheme: dark;
+}
+
+/* Milk. Both blocks hold the same values: keep them in step. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --background: #fbf2f1;
+    --foreground: var(--crust);
+    --muted-foreground: var(--surface2);
+    --card: #ffffff;
+    --muted: #f4e5e6;
+    --border: #ead7db;
+    --border-strong: #d4b9c4;
+    --primary: #8f2f72;
+    --on-primary: #ffffff;
+    --ring: #7a35d6;
+    --text-brand: #8f2f72;
+    --text-positive: #2a6b34;
+    --text-pending: #7a5610;
+    --text-caution: #9c4312;
+    --text-danger: #b3234f;
+    --text-info: #1f5cc4;
+    --tint-base: var(--card);
+    --tint: 34%;
+    --pearl: rgb(143 47 114 / 11%);
+    --overlay: rgb(26 16 22 / 40%);
+    --shadow-sm: 0 1px 2px rgb(80 30 60 / 7%), 0 1px 3px rgb(80 30 60 / 5%);
+    --shadow-md: 0 1px 2px rgb(80 30 60 / 6%), 0 8px 24px -8px rgb(80 30 60 / 18%);
+    --shadow-lg: 0 2px 6px rgb(80 30 60 / 8%), 0 20px 44px -12px rgb(80 30 60 / 32%);
+    color-scheme: light;
+  }
+}
+:root[data-theme='light'] {
+  --background: #fbf2f1;
+  --foreground: var(--crust);
+  --muted-foreground: var(--surface2);
+  --card: #ffffff;
+  --muted: #f4e5e6;
+  --border: #ead7db;
+  --border-strong: #d4b9c4;
+  --primary: #8f2f72;
+  --on-primary: #ffffff;
+  --ring: #7a35d6;
+  --text-brand: #8f2f72;
+  --text-positive: #2a6b34;
+  --text-pending: #7a5610;
+  --text-caution: #9c4312;
+  --text-danger: #b3234f;
+  --text-info: #1f5cc4;
+  --tint-base: var(--card);
+  --tint: 34%;
+  --pearl: rgb(143 47 114 / 11%);
+  --overlay: rgb(26 16 22 / 40%);
+  --shadow-sm: 0 1px 2px rgb(80 30 60 / 7%), 0 1px 3px rgb(80 30 60 / 5%);
+  --shadow-md: 0 1px 2px rgb(80 30 60 / 6%), 0 8px 24px -8px rgb(80 30 60 / 18%);
+  --shadow-lg: 0 2px 6px rgb(80 30 60 / 8%), 0 20px 44px -12px rgb(80 30 60 / 32%);
+  color-scheme: light;
+}

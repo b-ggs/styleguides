@@ -1,0 +1,84 @@
+/*
+ * Theme for Tailwind CSS v4. In the app's stylesheet:
+ *
+ *   @import 'tailwindcss';
+ *   @import './tailwind.css';
+ *
+ * Gives bg-card, text-muted-foreground, bg-positive (the fill), text-positive
+ * (the text tone), font-display, rounded-lg, shadow-md, the utilities below, and the
+ * classes in components.css, which any utility can override.
+ * Put text-ink on every bg-<state> fill.
+ */
+@import './tokens.css';
+@import './components.css' layer(components);
+
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) { @slot; }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme='light']), :root:not([data-theme='light']) *) { @slot; }
+  }
+}
+
+@theme inline {
+  --color-rosewater: var(--rosewater);
+  --color-flamingo: var(--flamingo);
+  --color-pink: var(--pink);
+  --color-mauve: var(--mauve);
+  --color-red: var(--red);
+  --color-peach: var(--peach);
+  --color-yellow: var(--yellow);
+  --color-green: var(--green);
+  --color-teal: var(--teal);
+  --color-sky: var(--sky);
+  --color-ink: var(--ink);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+
+  --background-color-brand: var(--fill-brand);
+  --background-color-selected: var(--fill-selected);
+  --background-color-positive: var(--fill-positive);
+  --background-color-pending: var(--fill-pending);
+  --background-color-caution: var(--fill-caution);
+  --background-color-danger: var(--fill-danger);
+  --background-color-info: var(--fill-info);
+  --text-color-brand: var(--text-brand);
+  --text-color-positive: var(--text-positive);
+  --text-color-pending: var(--text-pending);
+  --text-color-caution: var(--text-caution);
+  --text-color-danger: var(--text-danger);
+  --text-color-info: var(--text-info);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+}
+
+@utility pearls {
+  background-image: radial-gradient(circle, var(--pearl) 1.5px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+@utility sticker {
+  color: var(--ink);
+  border: var(--stroke) solid var(--ink);
+  box-shadow: var(--drop) var(--drop) 0 var(--ink);
+}
+@utility sticker-press {
+  transition: translate var(--press) ease, box-shadow var(--press) ease;
+  &:active { translate: var(--drop) var(--drop); box-shadow: 0 0 0 var(--ink); }
+}

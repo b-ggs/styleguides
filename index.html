@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Styleguides</title>
+<meta name="description" content="Visual styles for web apps, for people and coding agents.">
+<link rel="icon" type="image/svg+xml" href="pinkdrink/art/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pinkdrink/tokens.css">
+<link rel="stylesheet" href="pinkdrink/components.css">
+<style>
+  main { width: min(100% - 2rem, 42rem); margin-inline: auto; padding-block: clamp(2.5rem, 9vh, 5rem); }
+  h1 { font-size: clamp(2rem, 7vw, 3rem); font-weight: 800; letter-spacing: -0.045em; }
+  .lede { max-width: 48ch; margin: 0.75rem 0 2rem; color: var(--muted-foreground); }
+  .styles { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .style { padding: 0; overflow: hidden; }
+  .preview { display: flex; align-items: end; justify-content: space-between; gap: 1rem; height: 13rem; padding: 0 1.5rem; overflow: hidden; text-decoration: none; }
+  .preview b { align-self: center; font: 800 clamp(2.5rem, 11vw, 4.5rem)/1 var(--font-display); letter-spacing: -0.05em; }
+  .preview img { height: 12rem; }
+  .preview:focus-visible { outline-offset: -6px; border-radius: var(--radius-lg); }
+  .about { display: grid; gap: 1rem; padding: 1.25rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .about code { display: inline-block; color: var(--foreground); }
+  @media (max-width: 480px) {
+    .preview { height: 10rem; padding-inline: 1.25rem; }
+    .preview img { height: 9rem; }
+  }
+</style>
+</head>
+<body class="pearls">
+<main>
+  <h1>Styleguides</h1>
+  <p class="lede">Visual styles for web apps, written so that people and coding agents can follow them.</p>
+  <ul class="styles">
+    <li class="card style">
+      <a class="preview loud pearls" href="pinkdrink/" aria-label="Open Pinkdrink"><b>Pinkdrink</b><img src="pinkdrink/art/cup.svg" alt=""></a>
+      <div class="about">
+        <p>Calm, plum-dark screens with a few loud stickers in them. Built on Catppuccin's Pinkdrink flavor.</p>
+        <p class="hint">Tell your agent: <code>Follow b-ggs/styleguides/pinkdrink</code></p>
+        <div class="links"><a class="btn" href="pinkdrink/">Open Pinkdrink</a><a class="btn btn-secondary" href="pinkdrink/AGENTS.md">Read the rules</a></div>
+      </div>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

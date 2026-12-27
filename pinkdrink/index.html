@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pinkdrink styleguide</title>
+<meta name="description" content="Colors, type, motifs and components for Pinkdrink.">
+<link rel="icon" type="image/svg+xml" href="art/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<script>
+  try { const t = localStorage.getItem('pinkdrink-theme'); if (t) document.documentElement.dataset.theme = t } catch {}
+</script>
+<style>
+  /* Layout for this page only. */
+  .wrap { width: min(100% - 2rem, 66rem); margin-inline: auto; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
+  .brand { display: flex; align-items: center; gap: 0.625rem; font: 800 1.5rem var(--font-display); letter-spacing: -0.04em; }
+  .brand img { width: 2.5rem; }
+  .bar .segments { background: transparent; }
+  .bar .segments button { color: var(--ink); }
+  .bar .segments button[aria-pressed='true'] { background: var(--ink); color: var(--pink); }
+  .hero { display: grid; grid-template-columns: 1.35fr 1fr; align-items: end; gap: 2rem; padding-top: 2rem; }
+  .hero h1 { font-size: clamp(3.25rem, 9.5vw, 7rem); font-weight: 800; line-height: 0.96; letter-spacing: -0.05em; }
+  .hero p { max-width: 34ch; margin-top: 2rem; font-size: clamp(1.1rem, 1.7vw, 1.3rem); }
+  .hero .btn { margin-block: 1.75rem 3rem; }
+  .hero > img { width: min(100%, 20rem); justify-self: center; margin-bottom: -30px; }
+  main > section { padding-block: 4.5rem 0; }
+  main > section:last-child { padding-bottom: 5rem; }
+  main h2 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800; letter-spacing: -0.045em; }
+  main h3 { font-size: 1.25rem; font-weight: 700; }
+  .lede { max-width: 60ch; margin: 0.875rem 0 2rem; color: var(--muted-foreground); font-size: 1.0625rem; }
+  .sub { margin: 2.5rem 0 1rem; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+  .two > * { min-width: 0; }
+  .stack { display: grid; gap: 1.25rem; }
+  .line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+  .between { justify-content: space-between; }
+  .volume { display: grid; align-content: space-between; gap: 1.25rem; height: 100%; min-height: 21rem; padding: 1.5rem; border-radius: var(--radius-lg); }
+  .volume.calm { border: 1px solid var(--border); }
+  .volume h4 { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+  .note { margin-top: 0.875rem; font-size: 0.9375rem; color: var(--muted-foreground); }
+  .accents { display: grid; grid-template-columns: repeat(7, 1fr); border-radius: var(--radius-lg); overflow: hidden; }
+  .accents div { min-width: 0; padding: 3.5rem 0.75rem 0.75rem; background: var(--c); color: var(--ink); font-size: 0.875rem; font-weight: 600; }
+  .neutrals { display: grid; grid-template-columns: repeat(12, 1fr); margin-top: 1.25rem; border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 0 0 1px var(--border); }
+  .neutrals div { min-width: 0; padding: 2.25rem 0.5rem 0.625rem; background: var(--c); font-size: 0.8125rem; font-weight: 600; }
+  .accents code, .neutrals code { display: block; font-size: 0.6875rem; font-weight: 400; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th { color: var(--muted-foreground); font-size: 0.875rem; font-weight: 500; text-align: left; }
+  th, td { padding: 0.75rem 1rem 0.75rem 0; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  .type > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); align-items: baseline; gap: 1.5rem; padding-block: 1rem; }
+  .type > div + div { border-top: 1px solid var(--border); }
+  .type .spec { color: var(--muted-foreground); font-size: 0.875rem; }
+  .motif { display: grid; gap: 1.25rem; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .motif figure { grid-column: span 2; margin: 0; }
+  .motif .wide { grid-column: span 3; }
+  .motif .demo { display: grid; place-items: center; height: 11rem; border-radius: var(--radius-lg); overflow: hidden; background-color: var(--card); }
+  .motif .demo.loud { background-color: var(--fill, var(--pink)); }
+  .motif figcaption { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--muted-foreground); }
+  .motif figcaption b { display: block; color: var(--foreground); font: 700 1.0625rem var(--font-display); }
+  .card > h3 + .rows, .card > .line + .rows { margin-top: 0.5rem; }
+  .volume.calm { align-content: center; }
+  .voice { margin: 0; padding: 0; list-style: none; }
+  .voice li { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding-block: 0.875rem; }
+  .voice li + li { border-top: 1px solid var(--border); }
+  .voice s { color: var(--muted-foreground); text-decoration-color: var(--text-danger); }
+  footer .wrap { padding-block: 2.5rem 1.5rem; }
+  footer p { max-width: 56ch; }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; gap: 0; }
+    .hero .btn { margin-bottom: 1.5rem; }
+    .hero > img { width: 13rem; }
+    .two { grid-template-columns: 1fr; }
+    .accents { grid-template-columns: repeat(2, 1fr); }
+    .accents div { padding-top: 1.5rem; }
+    .neutrals { grid-template-columns: repeat(3, 1fr); }
+    .type > div { grid-template-columns: 1fr; gap: 0.25rem; }
+    .motif figure, .motif .wide { grid-column: 1 / -1; }
+    .voice li { gap: 1rem; }
+    main > section { padding-top: 3.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="loud pearls">
+  <div class="wrap bar">
+    <span class="brand"><img src="art/mark.svg" alt="">Pinkdrink</span>
+    <div class="segments" role="group" aria-label="Theme" id="theme">
+      <button data-set="">System</button><button data-set="dark">Dark</button><button data-set="light">Light</button>
+    </div>
+  </div>
+  <div class="wrap hero">
+    <div>
+      <h1>Pink drink,<br>chewy <span class="swoosh">bits</span></h1>
+      <p>A calm, plum-dark interface with a few loud stickers in it. Colors are the Catppuccin flavor of the same name.</p>
+      <a class="btn btn-sticker" style="--fill: var(--yellow)" href="#parts">See the parts</a>
+    </div>
+    <img src="art/cup.svg" alt="A tall glass of pink drink with jelly cubes, a straw and pearls at the bottom">
+  </div>
+  <div class="sediment" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Two volumes</h2>
+    <p class="lede">Every screen is either calm or loud. Calm is for working: people read it, fill it in and come back daily. Loud is for arriving: landing pages, game screens, share images, a finished task.</p>
+    <div class="two">
+      <div>
+        <div class="volume calm pearls">
+          <div class="card">
+            <div class="line between"><h3>Counter</h3><span class="status" style="--tone: var(--text-positive)">Open</span></div>
+            <ul class="rows">
+              <li><span class="avatar" style="--fill: var(--pink)" aria-hidden="true">🍓</span><span class="grow">Strawberry, large<small>Less ice</small></span><span class="badge" style="--fill: var(--yellow)">Waiting</span></li>
+              <li><span class="avatar" style="--fill: var(--green)" aria-hidden="true">🥝</span><span class="grow">Kiwi, small<small>Extra pearls</small></span><span class="badge" style="--fill: var(--green)">Ready</span></li>
+            </ul>
+            <button class="btn btn-sticker" style="width: 100%; margin-top: 1rem">Take an order</button>
+          </div>
+        </div>
+        <p class="note"><b>Calm.</b> Soft shadows, hairline borders, neutral surfaces. One sticker at most, on the action the screen exists for.</p>
+      </div>
+      <div>
+        <div class="volume loud pearls" style="--fill: var(--peach)">
+          <h4>Forty cups before <span class="swoosh" style="--swoosh: var(--rosewater)">noon</span></h4>
+          <div class="sticker line between" style="--fill: var(--green); padding: 1rem 1.25rem"><b>Best morning yet</b><span class="num" style="font-size: 1.75rem">40</span></div>
+          <div class="line"><button class="btn btn-sticker" style="--fill: var(--mauve)">Close the counter</button></div>
+        </div>
+        <p class="note"><b>Loud.</b> Ink outlines, hard shadows, a pastel from edge to edge. It looks the same in both themes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Color</h2>
+    <p class="lede">Accents are fills and ink goes on top of them, always. The neutrals carry everything else.</p>
+    <div class="accents" id="accents"></div>
+    <div class="neutrals" id="neutrals"></div>
+
+    <h3 class="sub">What each color means</h3>
+    <div class="card scroll">
+      <table>
+        <thead><tr><th>Role</th><th>As a fill</th><th>As text</th><th>Use it for</th></tr></thead>
+        <tbody>
+          <tr><td>Brand</td><td><span class="badge" style="--fill: var(--fill-brand)">Pink</span></td><td style="color: var(--text-brand)">Read the menu</td><td>Main action, links</td></tr>
+          <tr><td>Selected</td><td><span class="badge" style="--fill: var(--fill-selected)">Mauve</span></td><td>None</td><td>Pressed, current, focus, done and closed</td></tr>
+          <tr><td>Positive</td><td><span class="badge" style="--fill: var(--fill-positive)">Green</span></td><td style="color: var(--text-positive)">Sent</td><td>It worked, it's connected, it's in your favor</td></tr>
+          <tr><td>Pending</td><td><span class="badge" style="--fill: var(--fill-pending)">Yellow</span></td><td style="color: var(--text-pending)">Sending</td><td>Waiting, offline, highlighted text</td></tr>
+          <tr><td>Caution</td><td><span class="badge" style="--fill: var(--fill-caution)">Peach</span></td><td style="color: var(--text-caution)">2 left</td><td>Costs you something, but nothing broke</td></tr>
+          <tr><td>Danger</td><td><span class="badge" style="--fill: var(--fill-danger)">Red</span></td><td style="color: var(--text-danger)">Not sent</td><td>Errors and deleting</td></tr>
+          <tr><td>Info</td><td><span class="badge" style="--fill: var(--fill-info)">Sky</span></td><td style="color: var(--text-info)">New version</td><td>Neutral news</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Type</h2>
+    <p class="lede">Bricolage Grotesque for anything you'd say out loud: headings, buttons, badges, numbers. DM Sans for anything you'd read.</p>
+    <div class="card type">
+      <div><span class="spec">Loud title<br>800, 52 to 112 px, −0.05em</span><span style="font: 800 clamp(2.5rem, 7vw, 4.5rem)/0.95 var(--font-display); letter-spacing: -0.05em">Shake well</span></div>
+      <div><span class="spec">Page title<br>800, 32 to 48 px, −0.045em</span><span style="font: 800 2.5rem/1.1 var(--font-display); letter-spacing: -0.045em">Today's orders</span></div>
+      <div><span class="spec">Card title<br>700, 20 px, −0.025em</span><span style="font: 700 1.25rem/1.2 var(--font-display); letter-spacing: -0.025em">Pearls and jelly</span></div>
+      <div><span class="spec">Number<br>700, tabular</span><span class="num" style="font-size: 1.875rem">1,204.50</span></div>
+      <div><span class="spec">Body<br>DM Sans 400, 16 px, 1.5</span><span>Soak the pearls overnight. Simmer until the center turns clear, then rinse them cold so they stay chewy.</span></div>
+      <div><span class="spec">Small<br>DM Sans 400, 14 px</span><span class="hint">Last made 20 minutes ago</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Motifs</h2>
+    <p class="lede">Everything comes from the glass: round things, sinking, outlined in ink.</p>
+    <div class="motif">
+      <figure class="wide"><div class="demo pearls" style="background-color: var(--background); box-shadow: inset 0 0 0 1px var(--border)"></div><figcaption><b>Pearls</b>A 22 px dot grid behind pages, empty stages and drop areas. Never inside a card.</figcaption></figure>
+      <figure class="wide"><div class="demo loud" style="--fill: var(--sky); align-items: end"><div class="sediment" style="width: 100%"></div></div><figcaption><b>Sediment</b>Big pearls settled at the bottom of a loud band. Once per page, always at the bottom.</figcaption></figure>
+      <figure><div class="demo loud" style="--fill: var(--rosewater)"><div class="sticker" style="padding: 0.75rem 1.25rem; rotate: -4deg"><b class="num" style="font-size: 1.5rem">No. 12</b></div></div><figcaption><b>Sticker</b>3 px ink outline, 4 px hard shadow, no blur. It needs a card or a pastel under it, or the shadow disappears in dark.</figcaption></figure>
+      <figure><div class="demo"><span style="font: 800 2.5rem var(--font-display); letter-spacing: -0.05em">so <span class="swoosh">cold</span></span></div><figcaption><b>Swoosh</b>One brush stroke under one word of a title.</figcaption></figure>
+      <figure><div class="demo"><hr class="squiggle" style="width: 70%"></div><figcaption><b>Squiggle</b>A divider between unlike things. Rows in a list get a hairline.</figcaption></figure>
+    </div>
+    <h3 class="sub">Drawings</h3>
+    <div class="two">
+      <div class="loud pearls line" style="--fill: var(--yellow); justify-content: space-around; min-height: 12rem; padding: 1.25rem; border-radius: var(--radius-lg)">
+        <img src="art/jelly.svg" alt="A smiling cube of jelly" width="120"><img src="art/ladle.svg" alt="A ladle full of pearls" width="120"><img src="art/mark.svg" alt="The Pinkdrink mark" width="84">
+      </div>
+      <p>Draw small objects, not scenes. Round every cap and join, use one ink stroke weight, and fill with flat accents. Shade by offsetting an ink copy down and to the right, the way a sticker does. Two or three short ticks around an object give it energy. No gradients. The outlines vanish on dark surfaces, so put drawings on a pastel.</p>
+    </div>
+  </section>
+
+  <section id="parts">
+    <h2>Parts</h2>
+    <p class="lede">The common controls, live. Tab through them and press them.</p>
+    <div class="two">
+      <div class="stack">
+        <div class="card stack">
+          <h3>Buttons</h3>
+          <div class="line"><button class="btn">Save order</button><button class="btn btn-secondary">Cancel</button><button class="btn btn-quiet">Skip</button></div>
+          <div class="line"><button class="btn btn-danger">Delete order</button><button class="btn" disabled>Save order</button><button class="btn btn-secondary btn-sm">Edit</button></div>
+          <div class="line"><button class="btn btn-sticker" id="send">Send to kitchen</button><div id="toast" role="status"></div></div>
+        </div>
+        <div class="card stack">
+          <h3>Status</h3>
+          <div class="line"><span class="badge" style="--fill: var(--green)">Ready</span><span class="badge" style="--fill: var(--yellow)">Waiting</span><span class="badge" style="--fill: var(--red)">Failed</span><span class="badge">Done</span></div>
+          <div class="line"><span class="status">Not connected</span><span class="status" data-busy style="--tone: var(--text-pending)">Connecting</span><span class="status" style="--tone: var(--text-positive)">Connected</span></div>
+          <div class="callout">You're offline. Orders send when you reconnect.</div>
+        </div>
+        <div class="card empty"><img src="art/jelly.svg" alt=""><h3>No orders yet</h3><p>New ones show up here as they come in.</p><button class="btn btn-secondary">Take an order</button></div>
+      </div>
+      <div class="stack">
+        <div class="card stack">
+          <h3>Fields</h3>
+          <div class="field"><label for="f1">Name on the cup</label><input class="input" id="f1" placeholder="Ana"></div>
+          <div class="field"><label for="f2">Table</label><input class="input" id="f2" value="41" aria-invalid="true" aria-describedby="f2e"><span class="error" id="f2e">There are 12 tables. Enter 1 to 12.</span></div>
+          <div class="field"><label for="f3">Sweetness</label><input class="range" type="range" id="f3" value="60" aria-describedby="f3h"><span class="hint" id="f3h">Drag, or use <kbd>←</kbd> <kbd>→</kbd></span></div>
+          <div class="field"><span id="size" style="font-weight: 600; font-size: 0.9375rem">Size</span><div class="segments" role="group" aria-labelledby="size" id="sizes" style="width: fit-content"><button aria-pressed="false">Small</button><button aria-pressed="true">Medium</button><button aria-pressed="false">Large</button></div></div>
+        </div>
+        <div class="card">
+          <h3>Rows</h3>
+          <ul class="rows" id="rows"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Voice</h2>
+    <p class="lede">Plain, short, slightly dry. The drawings bring the fun, so the words don't have to.</p>
+    <div class="card">
+      <ul class="voice">
+        <li><span>No orders yet</span><s>Oops, it's quiet in here! 🦗</s></li>
+        <li><span>Send to kitchen</span><s>Let's go!</s></li>
+        <li><span>Not sent. Check the connection and try again.</span><s>Something went wrong</s></li>
+        <li><span>Scan menu</span><s>✨ AI-powered menu magic</s></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="loud" style="--fill: var(--mauve)">
+  <div class="wrap">
+    <p>Rules and setup are in <a href="AGENTS.md">AGENTS.md</a>. Palette from Catppuccin (MIT), Pinkdrink flavor by Boggs.</p>
+  </div>
+</footer>
+
+<script>
+  const root = document.documentElement, $ = (s) => document.querySelector(s)
+  const css = getComputedStyle(root)
+  const swatch = (n, light) => `<div style="--c: var(--${n});${light === undefined ? '' : `color: var(--${light ? 'crust' : 'text'})`}">${n}<code>${css.getPropertyValue('--' + n).trim()}</code></div>`
+  $('#accents').innerHTML = 'rosewater flamingo pink mauve red maroon peach yellow green teal sky sapphire blue lavender'.split(' ').map((n) => swatch(n)).join('')
+  $('#neutrals').innerHTML = 'text subtext1 subtext0 overlay2 overlay1 overlay0 surface2 surface1 surface0 base mantle crust'.split(' ').map((n, i) => swatch(n, i < 6)).join('')
+  $('#rows').innerHTML = [['🍓','pink','Strawberry','Sold out at 3 PM',38],['🥭','yellow','Mango','Until Friday',24],['🫐','mauve','Blueberry','New',9]]
+    .map(([e, c, n, s, q]) => `<li><span class="avatar" style="--fill: var(--${c})" aria-hidden="true">${e}</span><span class="grow">${n}<small>${s}</small></span><span class="num">${q}</span></li>`).join('')
+
+  const themes = document.querySelectorAll('#theme button')
+  const showTheme = () => themes.forEach((b) => b.setAttribute('aria-pressed', b.dataset.set === (root.dataset.theme || '')))
+  themes.forEach((b) => b.onclick = () => {
+    if (b.dataset.set) root.dataset.theme = b.dataset.set
+    else delete root.dataset.theme
+    try { b.dataset.set ? localStorage.setItem('pinkdrink-theme', b.dataset.set) : localStorage.removeItem('pinkdrink-theme') } catch {}
+    showTheme()
+  })
+  showTheme()
+  $('#sizes').onclick = (e) => {
+    const b = e.target.closest('button')
+    if (b) for (const x of $('#sizes').children) x.setAttribute('aria-pressed', x === b)
+  }
+  $('#send').onclick = () => { $('#toast').innerHTML = '<div class="toast"><b>Sent to kitchen</b></div>' }
+</script>
+</body>
+</html>
