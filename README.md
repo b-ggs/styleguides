@@ -4,7 +4,7 @@ Visual styles for web apps, written so that people and coding agents can follow 
 
 | Style | What it's like |
 | --- | --- |
-| [Pinkdrink](pinkdrink) | Calm, plum-dark screens with a few loud stickers in them. Built on Catppuccin's Pinkdrink flavor |
+| [Pinkdrink](pinkdrink) | Calm, plum-dark screens with a few loud stickers in them. Built on Pinkdrink, my own spin on Catppuccin Mocha |
 
 See them live at <https://b-ggs.github.io/styleguides/>.
 

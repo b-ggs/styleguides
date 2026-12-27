@@ -1,7 +1,7 @@
 /*
  * Design tokens.
  *
- * Three layers: the palette (Catppuccin, MIT, never edited here), the
+ * Three layers: the palette (a spin on Catppuccin Mocha, MIT), the
  * roles (what a color is for) and the shape, type and motion values.
  * Components use roles. Reach for the palette only in illustrations.
  *
