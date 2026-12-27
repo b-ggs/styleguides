@@ -33,4 +33,4 @@ Pinkdrink has no light version, so the light theme was made for this guide and i
 
 ## Credits
 
-Pinkdrink is by [b-ggs](https://github.com/b-ggs), and lives in my Catppuccin forks, such as [catppuccin-nvim](https://github.com/b-ggs/catppuccin-nvim). It's based on Mocha from [Catppuccin](https://github.com/catppuccin/catppuccin) (MIT).
+Pinkdrink is by [Boggs](https://github.com/b-ggs), and lives in my Catppuccin forks, such as [catppuccin-nvim](https://github.com/b-ggs/catppuccin-nvim). It's based on Mocha from [Catppuccin](https://github.com/catppuccin/catppuccin) (MIT).
